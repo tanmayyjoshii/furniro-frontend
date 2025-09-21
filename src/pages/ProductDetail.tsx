@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Minus, Plus, Share2, BarChart3, Heart } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import ProductCard from '../components/ProductCard';
+import { API_ENDPOINTS } from '../config/api';
 import './ProductDetail.css';
 
 interface Product {
@@ -58,7 +59,7 @@ const ProductDetail: React.FC = () => {
 
   const fetchProduct = async () => {
     try {
-      const response = await fetch(`http://localhost:3001/api/products/${id}`);
+      const response = await fetch(API_ENDPOINTS.PRODUCT(id));
       if (response.ok) {
         const data = await response.json();
         setProduct(data);
@@ -72,7 +73,7 @@ const ProductDetail: React.FC = () => {
 
   const fetchRelatedProducts = async () => {
     try {
-      const response = await fetch('http://localhost:3001/api/products?limit=4');
+      const response = await fetch(`${API_ENDPOINTS.PRODUCTS}?limit=4`);
       if (response.ok) {
         const data = await response.json();
         setRelatedProducts(data.products);

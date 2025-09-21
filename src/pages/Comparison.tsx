@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Star } from 'lucide-react';
+import { API_ENDPOINTS } from '../config/api';
 import './Comparison.css';
 
 interface Product {
@@ -32,7 +33,7 @@ const Comparison: React.FC = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:3001/api/products?limit=10');
+      const response = await fetch(`${API_ENDPOINTS.PRODUCTS}?limit=10`);
       const data = await response.json();
       setProducts(data.products);
     } catch (error) {

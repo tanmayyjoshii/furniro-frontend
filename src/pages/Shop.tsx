@@ -4,6 +4,7 @@ import { Filter, Grid, List, Plus } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import ProductListItem from '../components/ProductListItem';
 import ProductModal from '../components/ProductModal';
+import { API_ENDPOINTS } from '../config/api';
 import './Shop.css';
 
 interface Product {
@@ -78,7 +79,7 @@ const Shop: React.FC = () => {
         ...(filters.search && { search: filters.search })
       });
 
-      const response = await fetch(`http://localhost:3001/api/products?${params}`);
+      const response = await fetch(`${API_ENDPOINTS.PRODUCTS}?${params}`);
       const data = await response.json();
       
       setProducts(data.products);
@@ -93,7 +94,7 @@ const Shop: React.FC = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('http://localhost:3001/api/categories');
+      const response = await fetch(API_ENDPOINTS.CATEGORIES);
       const data = await response.json();
       setCategories(data);
     } catch (error) {
@@ -103,7 +104,7 @@ const Shop: React.FC = () => {
 
   const fetchBrands = async () => {
     try {
-      const response = await fetch('http://localhost:3001/api/brands');
+      const response = await fetch(API_ENDPOINTS.BRANDS);
       const data = await response.json();
       setBrands(data);
     } catch (error) {
@@ -118,7 +119,7 @@ const Shop: React.FC = () => {
 
   const handleAddProduct = async (productData: Omit<Product, 'id'>) => {
     try {
-      const response = await fetch('http://localhost:3001/api/products', {
+      const response = await fetch(API_ENDPOINTS.PRODUCTS, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -139,7 +140,7 @@ const Shop: React.FC = () => {
 
   const handleUpdateProduct = async (id: string, productData: Partial<Product>) => {
     try {
-      const response = await fetch(`http://localhost:3001/api/products/${id}`, {
+      const response = await fetch(`API_ENDPOINTS.PRODUCT(id)`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -160,7 +161,7 @@ const Shop: React.FC = () => {
   const handleDeleteProduct = async (id: string) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        const response = await fetch(`http://localhost:3001/api/products/${id}`, {
+        const response = await fetch(`API_ENDPOINTS.PRODUCT(id)`, {
           method: 'DELETE',
         });
         

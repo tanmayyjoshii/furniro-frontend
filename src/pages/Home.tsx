@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import ProductModal from '../components/ProductModal';
+import { API_ENDPOINTS } from '../config/api';
 import './Home.css';
 
 interface Product {
@@ -35,7 +36,7 @@ const Home: React.FC = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:3001/api/products?limit=8');
+      const response = await fetch(`${API_ENDPOINTS.PRODUCTS}?limit=8`);
       const data = await response.json();
       setProducts(data.products);
     } catch (error) {
@@ -47,7 +48,7 @@ const Home: React.FC = () => {
 
   const handleAddProduct = async (productData: Omit<Product, 'id'>) => {
     try {
-      const response = await fetch('http://localhost:3001/api/products', {
+      const response = await fetch(API_ENDPOINTS.PRODUCTS, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -67,7 +68,7 @@ const Home: React.FC = () => {
 
   const handleUpdateProduct = async (id: string, productData: Partial<Product>) => {
     try {
-      const response = await fetch(`http://localhost:3001/api/products/${id}`, {
+      const response = await fetch(API_ENDPOINTS.PRODUCT(id), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -88,7 +89,7 @@ const Home: React.FC = () => {
   const handleDeleteProduct = async (id: string) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        const response = await fetch(`http://localhost:3001/api/products/${id}`, {
+        const response = await fetch(API_ENDPOINTS.PRODUCT(id), {
           method: 'DELETE',
         });
         

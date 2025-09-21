@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, User, Calendar, Tag, ChevronLeft, ChevronRight, Award, Shield, Truck, Headphones } from 'lucide-react';
+import { API_ENDPOINTS } from '../config/api';
 import './Blog.css';
 
 interface BlogPost {
@@ -39,7 +40,7 @@ const Blog: React.FC = () => {
         ...(searchTerm && { search: searchTerm })
       });
 
-      const response = await fetch(`http://localhost:3001/api/blog?${params}`);
+      const response = await fetch(`${API_ENDPOINTS.BLOG}?${params}`);
       const data = await response.json();
       
       setPosts(data.posts);
@@ -53,7 +54,7 @@ const Blog: React.FC = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('http://localhost:3001/api/blog/categories');
+      const response = await fetch(API_ENDPOINTS.BLOG_CATEGORIES);
       const data = await response.json();
       setCategories(data);
     } catch (error) {
